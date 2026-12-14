@@ -238,5 +238,16 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') zoom.hidden=true; });
 </script>
+<style>
+/* pantallas grandes */
+@media(min-width:701px){
+.hero{background:var(--r);grid-template-columns:1fr 1.3fr 1fr;padding:40px max(24px,calc(50% - 560px))}
+.hero .art{width:min(100%,280px)!important;height:300px!important;aspect-ratio:auto}
+.feat{padding:0 max(0px,calc(50% - 560px));background:linear-gradient(90deg,var(--w) 50%,var(--r) 50%)}
+.feat>div{padding:32px 24px}
+.feat img{max-height:400px;width:auto!important}
+}
+</style>
+<style>.feat,.feat>div{background:#FFFFFF!important}.feat .btn{background:var(--t)!important}</style>
 </body>
 </html>
