@@ -112,20 +112,22 @@ h2{text-align:center;font-size:28px;margin-bottom:24px}
 .row span{flex:1}
 .qty,.add{font:700 15px 'Nunito Sans',sans-serif;border:2px solid var(--k);background:var(--w);color:var(--k);cursor:pointer;min-width:34px;min-height:34px}
 .add{margin-top:auto;background:var(--t);padding:8px}
+.box h3,.box h3~p{text-align:center}
+.box h3~.btn{display:block;width:fit-content;margin-left:auto;margin-right:auto}
 .box label{display:block;margin-top:12px;font-weight:700}
-.box input,.box textarea{width:100%;font:inherit;padding:8px;border:2px solid var(--k);background:var(--w)}
+.box input,.box select,.box textarea{width:100%;font:inherit;padding:8px;border:2px solid var(--k);background:var(--w)}
 .box h3{margin:20px 0 6px}
 .box button.btn{border:0;font:700 16px 'Nunito Sans',sans-serif;cursor:pointer}
 #bar{position:sticky;bottom:0;display:block;background:var(--k);color:var(--w);text-align:center;padding:14px;font-weight:700;text-decoration:none}
 </style>
-<section class="end" id="pedir" style="background:var(--w)"><h2 style="margin-bottom:8px">Tu pedido, humano</h2><p>Sumá productos y escribinos por privado. Ahí coordinamos el pago y punto de retiro.</p>
+<section class="end" id="pedir" style="background:var(--w)"><h2 style="margin-bottom:8px">Tu pedido, humano</h2><p>Sumá tus productos y escribinos por privado para finalizar la compra.<br><b>Retiro:</b> línea C, San Juan o Independencia (solo CABA).</p>
 <div class="box">
 <div id="items">Tu carrito está vacío.</div>
 <p style="margin:10px 0 0"><b id="total"></b></p>
 <button type="button" class="qty" id="borrar" style="padding:6px 12px" hidden>Borrar todo</button>
 <label for="nom">Tu nombre</label><input id="nom">
-<p id="envio" style="margin:12px 0 0">Entregas a partir de $20.000.</p>
-<div id="entrega" hidden><label for="zona">Zona de entrega</label><input id="zona"></div>
+<p id="envio" style="margin:12px 0 0">Envíos a partir de $20.000 (solo CABA).</p>
+<div id="entrega" hidden><label for="zona">Zona de envío (dejalo vacío si retirás)</label><input id="zona"></div>
 <h3>Paso 1</h3>
 <button type="button" class="btn" id="copiar">Copiar mi pedido</button>
 <h3>Paso 2</h3>
@@ -178,7 +180,7 @@ function pintar(){
   const m=monto();
   $('borrar').hidden=!cant;
   $('entrega').hidden=m<20000;
-  $('envio').textContent=m>=20000?'Tu compra incluye la opción de entrega.':'Entregas a partir de $20.000.';
+  $('envio').textContent=m>=20000?'Tu compra incluye la opción de envío (solo CABA).':'Envíos a partir de $20.000 (solo CABA).';
   document.querySelectorAll('.add').forEach(b=>{ const q=carro[b.dataset.n]; b.textContent=q?'Agregado ('+q+')':'Agregar'; });
 }
 function sumar(n,d){ carro[n]=(carro[n]||0)+d; if(carro[n]<1) delete carro[n]; pintar(); }
@@ -194,7 +196,8 @@ document.querySelectorAll('.p').forEach(p=>{
 $('borrar').onclick=()=>{ for(const n in carro) delete carro[n]; pintar(); };
 $('copiar').onclick=async()=>{
   if(!Object.keys(carro).length){ $('aviso').textContent='Primero agregá un producto.'; return; }
-  const t='Hola! Quiero pedir:\n'+Object.entries(carro).map(([n,q])=>q+' x '+n).join('\n')+'\nTotal: '+total()+'\nNombre: '+$('nom').value+(monto()>=20000?'\nZona de entrega: '+$('zona').value:'');
+  const zona=monto()>=20000?$('zona').value.trim():'';
+  const t='Hola! Vengo de la web y quiero pedirte:\n'+Object.entries(carro).map(([n,q])=>q+' x '+n).join('\n')+'\nTotal: '+total()+'\nNombre: '+$('nom').value+(zona?'\nZona de envío: '+zona:'');
   $('texto').value=t;
   try{ await navigator.clipboard.writeText(t); $('aviso').textContent='Pedido copiado. Ahora seguí con el paso 2.'; }
   catch(e){ $('texto').hidden=false; $('texto').select(); $('aviso').textContent='Copiá el texto de abajo y pegalo en el chat.'; }
@@ -217,7 +220,7 @@ const heroes=document.querySelectorAll('.hero .art');
 foto(heroes[0],'portada.png','Barbielito');
 foto(heroes[1],'sticker-1.png','Sticker de Barbielito');
 </script>
-<style>.btn,.add,.qty,.box input,.box textarea{border-radius:8px}</style>
+<style>.btn,.add,.qty,.box input,.box select,.box textarea{border-radius:8px}</style>
 <style>
 .ph img,.cal img,.feat img,.hero img{cursor:zoom-in}
 #zoom{position:fixed;inset:0;z-index:10;background:rgba(17,17,17,.85);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
